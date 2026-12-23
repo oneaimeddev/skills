@@ -1,4 +1,4 @@
 interface:
-  display_name: "Planejar a primeira versão"
-  short_description: "Transforme uma ideia em regras e exemplos verificáveis"
-  default_prompt: "Use $planejar-produto para transformar minha ideia em uma primeira versão com exemplos que eu consiga conferir."
+  display_name: "Planejar uma mudança"
+  short_description: "Transforme um pedido em regras e exemplos verificáveis"
+  default_prompt: "Use $planejar-produto para definir a menor entrega útil e como vou conferir o resultado. Ainda não altere arquivos."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Testar o resultado"
   short_description: "Compare o esperado com o observado e procure regressões"
-  default_prompt: "Use $conferir-resultado para testar a última mudança e o que já funcionava, sem corrigir nada ainda."
+  default_prompt: "Use $conferir-resultado para verificar a mudança e os comportamentos anteriores. Separe evidência de execução e inspeção."

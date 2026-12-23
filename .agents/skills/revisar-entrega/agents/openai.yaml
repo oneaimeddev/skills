@@ -1,4 +1,4 @@
 interface:
   display_name: "Revisar qualidade e segurança"
-  short_description: "Avalie riscos e pendências antes de compartilhar o app"
-  default_prompt: "Use $revisar-entrega para avaliar o uso pretendido, apontar riscos concretos e dizer o que ainda precisa de verificação. Não edite nem publique."
+  short_description: "Avalie riscos concretos e evidências antes de entregar"
+  default_prompt: "Use $revisar-entrega para revisar a entrega no contexto de uso informado e listar pendências por impacto. Não edite nem publique."

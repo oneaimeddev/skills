@@ -1,213 +1,98 @@
-# Vibe Coding Skills
+# Skills de engenharia para o Codex
 
-**Cinco skills em português para criar aplicativos com o Codex e conferir se eles fazem o que você pediu.**
+**Cinco procedimentos em português para planejar, implementar e conferir mudanças de software.**
 
-[Primeiros passos](#primeiros-passos) · [Escolher uma skill](#qual-skill-usar) · [Exercício guiado](#oficina-noite-neon) · [Boas práticas](#boas-práticas-de-engenharia) · [Dúvidas](#dúvidas-frequentes)
+[Instalação](docs/instalacao.md) · [Critérios de engenharia](docs/engenharia.md) · [Oficina interativa](examples/noite-neon/README.md)
 
-Imagine que você pediu um simulador de eventos à IA. O dinheiro paga 110 convidados, mas o salão tem 100 lugares. **Quantos convites o aplicativo deveria recomendar?** O resultado depende de duas regras que precisam aparecer no pedido e sobreviver às próximas mudanças.
+Uma skill guarda instruções que o Codex pode reutilizar. Escolha a que corresponde ao trabalho de agora. Cada pasta funciona de forma independente, sem exigir uma linguagem, um framework ou uma interface gráfica.
 
-Uma *skill* é um conjunto de instruções que o Codex pode reutilizar. Neste kit, cada uma ensina um jeito de trabalhar, desde esclarecer uma ideia até reunir evidências de que a entrega funciona. Você pode escolher só a que resolve o problema de hoje.
+## Por onde começar
 
-> [!TIP]
-> Se é sua primeira vez, comece pelo [simulador Noite Neon](Noite-Neon.html). Depois de baixar e extrair o projeto, abra o arquivo no navegador. O [guia interativo](Guia-Skills.html) traz pedidos para copiar e respostas para conferir.
+1. Abra esta pasta no Codex ou copie as skills desejadas para `.agents/skills/` no seu projeto.
+2. Escolha uma tarefa na tabela e cole um dos pedidos abaixo. Substitua os exemplos pelas regras do seu projeto.
+3. Confira as evidências antes de aceitar uma alteração. Você pode pedir apenas uma análise.
 
-## Primeiros passos
-
-### Experimentar no Windows
-
-1. Na página do repositório no GitHub, escolha **Code** e depois **Download ZIP**.
-2. No Explorador de Arquivos, clique com o botão direito no ZIP e escolha **Extrair tudo**.
-3. Abra a pasta que contém `.agents`, `Guia-Skills.html` e `Noite-Neon.html`. Guarde uma cópia do simulador original para repetir os exercícios.
-4. Abra essa mesma pasta como projeto local no Codex. Em uma conversa, digite `$` e procure a skill ou cole o pedido abaixo.
-5. Abra `Noite-Neon.html` com dois cliques e compare o que você vê com a resposta do Codex.
-
-```text
-Use $conferir-resultado. No Noite Neon, confira 79, 80 e 81 convidados sem patrocínio.
-Explique como chegou ao resultado esperado e o que conseguiu testar de verdade.
-Não altere arquivos.
-```
-
-Os dois arquivos HTML funcionam localmente, sem servidor ou instalação de pacotes. Para usar as skills, você precisa ter acesso ao Codex. No GitHub, o link de um arquivo HTML pode exibir o código. Abra a cópia extraída para usar os controles.
-
-### Usar em outro projeto
-
-Copie somente a pasta `.agents` para a raiz do seu projeto. O caminho final de uma das skills deve ser [`.agents/skills/planejar-produto/SKILL.md`](.agents/skills/planejar-produto/SKILL.md).
-
-Se você já tem `.agents/skills`, copie apenas as pastas das skills desejadas. Compare versões de mesmo nome antes de substituir suas personalizações. O simulador e o guia são opcionais.
-
-## Qual skill usar?
-
-| O que você quer fazer? | Skill | O que esperar |
+| Tenho uma dúvida | Skill | Resultado esperado |
 |---|---|---|
-| Tirar uma ideia do papel | [`$planejar-produto`](.agents/skills/planejar-produto/SKILL.md) | Regras, exemplos e um pedido pronto para a primeira versão |
-| Entender por que uma mudança ficou difícil | [`$organizar-codigo`](.agents/skills/organizar-codigo/SKILL.md) | Diagnóstico e uma melhoria que preserve o comportamento |
-| Criar, ajustar ou corrigir uma funcionalidade | [`$criar-em-etapas`](.agents/skills/criar-em-etapas/SKILL.md) | Alteração implementada com instruções para conferir |
-| Descobrir se algo que funcionava quebrou | [`$conferir-resultado`](.agents/skills/conferir-resultado/SKILL.md) | Comparação entre resultados esperados e observados |
-| Avaliar se dá para compartilhar | [`$revisar-entrega`](.agents/skills/revisar-entrega/SKILL.md) | Riscos por prioridade, evidências e próximos passos |
+| O que vale construir primeiro? | [`$planejar-produto`](.agents/skills/planejar-produto/SKILL.md) | Escopo e exemplos de aceitação |
+| Por que é tão difícil mudar esta regra? | [`$organizar-codigo`](.agents/skills/organizar-codigo/SKILL.md) | Diagnóstico ou refatoração autorizada |
+| Como implementar a mudança? | [`$criar-em-etapas`](.agents/skills/criar-em-etapas/SKILL.md) | Alteração, instruções de uso e verificações |
+| O que deixou de funcionar? | [`$conferir-resultado`](.agents/skills/conferir-resultado/SKILL.md) | Esperado, observado e método de teste |
+| O que falta antes da entrega? | [`$revisar-entrega`](.agents/skills/revisar-entrega/SKILL.md) | Parecer com prioridades e limites da análise |
 
-### 1. Planejar a primeira versão
+## Como usar as cinco skills
 
-**Use quando** você conhece a rotina, mas ainda tem dúvidas sobre o que pedir à IA.
+### 1. Planejar uma mudança
 
-A skill identifica quem usará o aplicativo e qual decisão ele deve ajudar a tomar. Se duas regras levarem a respostas diferentes, ela pede que o Codex mostre um exemplo concreto antes de escolher. Separa o que precisa entrar agora das ideias que podem esperar.
+Identifica o consumidor, o resultado pretendido e as decisões ainda em aberto. Quando duas interpretações são plausíveis, mostra uma entrada em que elas produzem respostas diferentes. A entrega inclui um pedido reutilizável para a implementação.
 
 ```text
-Use $planejar-produto. Quero controlar inscrições em uma oficina com 25 vagas.
-Quem cancelar libera uma vaga. Ainda não decidi como tratar a lista de espera.
-Mostre as opções com exemplos e planeje a primeira versão sem criar arquivos.
+Use $planejar-produto. Quero consolidar relatórios de várias filiais.
+Se duas linhas tiverem o mesmo identificador, quais decisões preciso tomar?
+Proponha uma primeira versão com exemplos. Não edite arquivos.
 ```
 
-**Confira na resposta** se a 26ª inscrição tem um tratamento claro e se a IA deixou a política da fila para você decidir. O plano deve incluir um pedido reutilizável e exemplos de como reconhecer uma entrega correta.
+**Confira** se o plano distingue identificador único por filial de identificador único em toda a empresa. Essa escolha muda quais registros sobrevivem à consolidação.
 
 ### 2. Organizar o código
 
-**Use quando** uma regra aparece em vários lugares ou uma mudança simples exige mexer em muita coisa.
-
-A skill acompanha uma ação da entrada até a tela, procura responsabilidades misturadas e compara manter a estrutura atual com a menor melhoria útil. Se você pedir apenas análise, ela orienta o Codex a preservar os arquivos. Se pedir uma reorganização, orienta a comparar o comportamento antes e depois.
+Acompanha uma operação real, identifica dependências e procura regras que podem divergir. Se o pedido for de análise, preserva os arquivos. Para uma refatoração autorizada, orienta o agente a comparar os mesmos cenários antes e depois.
 
 ```text
-Use $organizar-codigo. Se eu mudar o aluguel do Noite Neon, onde a conta e
-o texto podem divergir? Aponte os trechos e proponha a solução mais simples.
-Quero manter um único arquivo HTML. Por enquanto, só analise.
+Use $organizar-codigo. A API e o processamento em lote validam o mesmo campo.
+Compare as duas políticas e identifique o que seria seguro compartilhar.
+Apenas analise.
 ```
 
-**Confira na resposta** se aparece o risco de alterar o preço usado no cálculo e esquecer o texto fixo no rodapé. Uma boa proposta explica como ambos podem consultar o mesmo valor.
+**Confira** se a recomendação explica quais decisões devem mudar juntas. Semelhança entre dois trechos pode ser coincidência.
 
 ### 3. Construir em etapas
 
-**Use quando** você já sabe qual mudança espera e quer que o Codex edite o projeto.
-
-A skill orienta o agente a observar o funcionamento atual, preservar alterações existentes e entregar uma mudança que você consiga experimentar. Ao corrigir um erro, tenta reproduzi-lo primeiro. Ao terminar, indica o que mudou, como abrir e o que ainda falta testar.
+Orienta o Codex a localizar o fluxo afetado, preservar trabalho existente e implementar uma alteração verificável. Para um defeito, tenta reproduzir a falha antes da correção e repetir o caso depois.
 
 ```text
-Use $criar-em-etapas. Adicione ao Noite Neon o botão “Preencher até o limite”.
-Ao clicar, ajuste a lista ao menor valor entre o limite financeiro e a lotação.
-Trocar o patrocínio sozinho deve preservar a quantidade escolhida.
-Mantenha o botão Reiniciar e a abertura com dois cliques.
+Use $criar-em-etapas. Adicione a opção --dry-run ao comando de importação.
+Mostre quantos registros seriam inseridos sem gravar nada. Preserve o
+comportamento atual quando a opção estiver ausente. Use dados fictícios.
 ```
 
-**Confira na resposta** quais arquivos mudaram, o que foi executado e qual exemplo você pode repetir. Se a IA não conseguiu abrir o navegador, peça passos para conferir o botão manualmente.
+**Confira** se há evidência de que nenhuma gravação ocorreu no modo de simulação. Uma mensagem de sucesso sozinha não demonstra isso.
 
 ### 4. Testar o resultado
 
-**Use quando** precisa verificar uma entrega ou investigar uma regressão, que é quando algo que funcionava deixa de funcionar.
-
-A skill pede uma referência independente da conta do próprio aplicativo. Ela orienta o Codex a testar limites, repetir ações e voltar à opção inicial. Durante uma conferência, o produto fica intacto. Você pode pedir a correção em seguida.
+Compara a saída com uma referência independente e registra o método de verificação. O teste muda conforme o projeto. Um comando pode exigir conferir arquivos e código de término. Uma interface pode exigir cliques reais. Um processo assíncrono pode exigir aguardar um estado final.
 
 ```text
-Use $conferir-resultado. Com 100 convidados, mude o apoio de R$ 0 para
-R$ 1.500 e volte a R$ 0. Confira o saldo, a quantidade e o limite.
-Separe cliques reais de cálculos isolados. Não corrija nada ainda.
+Use $conferir-resultado. Em ambiente isolado, processe duas vezes o mesmo
+evento fictício. Esperamos um único registro final. Explique o que conseguiu
+executar e o que ficou pendente. Não corrija nada ainda.
 ```
 
-**Confira na resposta** se cada caso tem resultado esperado, observado, método e estado. Um cálculo isolado pode confirmar a fórmula enquanto o clique no botão continua sem teste.
+**Confira** se a resposta separa resultado observado, inspeção do código e cenário não executado. Para reproduzir uma falha, peça o estado inicial e os passos mínimos.
 
 ### 5. Revisar qualidade e segurança
 
-**Use quando** pretende demonstrar, compartilhar ou publicar o que criou.
-
-A skill considera o público e os dados envolvidos. Examina os arquivos disponíveis em busca de problemas de acesso, exposição de informações, efeitos indesejados, barreiras de uso e riscos de manutenção. Separa problemas observados de hipóteses e orienta o Codex a fazer a revisão sem publicar ou alterar arquivos.
+Avalia a entrega no contexto informado. Considera possíveis perdas, exposição de dados, compatibilidade e recuperação de erros. A revisão é defensiva e não inclui publicação nem alterações nos arquivos.
 
 ```text
-Use $revisar-entrega. Vou apresentar o simulador localmente com dados
-fictícios. O que pode atrapalhar a demonstração? Separe os cuidados extras
-que eu teria se passasse a coletar nomes e e-mails. Não edite nem publique.
+Use $revisar-entrega. Vamos compartilhar internamente uma ferramenta
+que exporta registros de clientes. Revise o código local e diferencie
+problemas comprovados de configurações que ainda precisamos verificar.
 ```
 
-**Confira na resposta** se cada problema traz evidência, impacto, prioridade e uma maneira de verificar a correção. A conclusão deve deixar claro o que ficou fora da análise.
+**Confira** se os achados trazem impacto, evidência, prioridade e a menor correção útil. Uma revisão local não comprova a segurança de um ambiente publicado.
 
-> [!IMPORTANT]
-> Uma revisão local não certifica a segurança de um serviço publicado. Para lidar com dados pessoais, pagamentos ou ações irreversíveis, envolva uma pessoa responsável pela revisão técnica antes do uso real.
+## Convenções do kit
 
-## Oficina Noite Neon
+A orientação padrão é manter **até 30 linhas úteis por função nova ou alterada**, evitar regras duplicadas e escolher a solução mais simples que preserve os requisitos. Os [critérios de engenharia](docs/engenharia.md) explicam DRY, KISS, YAGNI, SOLID e como contar linhas.
 
-O salão tem **100 lugares**. A verba inicial é de **R$ 6.000**, o aluguel custa **R$ 2.000** e cada convidado custa **R$ 50**. Sem apoio, sobram R$ 4.000 para pagar 80 pessoas. A tela permite simular um déficit para mostrar quanto faltaria.
+> [!NOTE]
+> Uma skill descreve o procedimento. O ambiente do agente, também chamado de *harness*, fornece ferramentas, permissões e verificações. O kit não instala verificadores automáticos nem modifica permissões.
 
-### Faça o teste antes de mudar o aplicativo
+## Para praticar
 
-Abra o simulador original. Sem patrocínio, selecione 79, 80 e 81 pessoas. Você deve ver, nessa ordem, sobra de R$ 50, saldo zero e falta de R$ 50. Depois selecione 100 pessoas e alterne os valores de apoio.
+A [oficina Noite Neon](examples/noite-neon/README.md) inclui um simulador local, pedidos para copiar e um gabarito. Todos os materiais da oficina ficam em `examples/noite-neon/`. Para adotar as skills em outro projeto, basta copiar as pastas desejadas de [`.agents/skills/`](.agents/skills/).
 
-| Patrocínio | Pessoas que a verba paga | Máximo recomendado | Saldo com 100 pessoas |
-|---:|---:|---:|---:|
-| R$ 0 | 80 | 80 | −R$ 1.000 |
-| R$ 500 | 90 | 90 | −R$ 500 |
-| R$ 1.000 | 100 | 100 | R$ 0 |
-| R$ 1.500 | 110 | 100 | +R$ 500 |
+## Como personalizar
 
-### Experimente uma mudança
-
-Use o pedido da terceira skill para criar o botão **Preencher até o limite**. Atualize a página, escolha R$ 500 de apoio e clique no botão. Troque o apoio para R$ 1.500. Antes de clicar novamente, tente prever a quantidade de convidados.
-
-<details>
-<summary><strong>Ver o gabarito e um exemplo de correção</strong></summary>
-
-1. Com R$ 500, o primeiro clique ajusta a lista para 90 convidados.
-2. Ao trocar para R$ 1.500, a quantidade continua em 90 até o próximo clique.
-3. O segundo clique ajusta a lista para 100. Sobram R$ 500.
-4. Outro clique mantém os mesmos valores.
-5. Retirar o apoio mantém 100 pessoas e deixa um déficit de R$ 1.000. Reiniciar volta a 80 pessoas e saldo zero.
-
-Se a quantidade mudou cedo demais, descreva o erro com os passos exatos.
-
-```text
-Use $criar-em-etapas. Com 90 convidados, troquei o apoio de R$ 500 para
-R$ 1.500 e a lista pulou para 100 antes do clique. Reproduza o problema,
-corrija apenas esse comportamento e verifique se o botão continua funcionando.
-```
-
-</details>
-
-## Boas práticas de engenharia
-
-| Princípio | Como aparece no projeto |
-|---|---|
-| **DRY** | O cálculo e o rodapé leem o mesmo aluguel. Os testes usam uma resposta calculada de forma independente. |
-| **KISS** | Um cálculo simples e uma tela local podem resolver o problema sem adicionar serviços. |
-| **YAGNI** | Um botão para preencher a lista dispensa um sistema de cadastro de convidados. |
-| **Responsabilidade única** | Mudar a cor de um assento deve deixar a fórmula do orçamento intacta. |
-| **Nomes e unidades** | Um nome como `valorCentavos` deixa a unidade explícita para quem vai alterar a conta. |
-| **Regressão** | Testar novamente o botão Reiniciar depois de adicionar o patrocínio protege o comportamento anterior. |
-
-### Como funciona o limite de 30 linhas?
-
-O kit adota **até 30 linhas úteis por função nova ou alterada**. A contagem considera o corpo após a formatação e ignora assinatura, linhas vazias, comentários isolados e linhas apenas com delimitadores de bloco. Métodos e funções anônimas também entram. Código gerado automaticamente e bibliotecas de terceiros ficam de fora.
-
-Quando uma função cresce, procure tarefas com nomes claros. Por exemplo, separar o cálculo de saldo da atualização dos assentos permite testar a conta sozinha. Espremer várias instruções na mesma linha só dificulta a leitura. Se houver uma restrição que impeça a divisão, a orientação é registrar a função, o tamanho e a justificativa.
-
-**Skill e harness.** A skill explica o procedimento. O *harness* é o ambiente que permite ao agente agir e conferir o resultado, incluindo permissões, ferramentas e testes. Este kit fornece instruções. Para bloquear automaticamente uma função acima do limite, configure um verificador compatível com a linguagem do seu projeto.
-
-## Dúvidas frequentes
-
-<details>
-<summary><strong>Preciso usar as cinco skills em sequência?</strong></summary>
-
-Escolha a que corresponde à tarefa. Para uma ideia nova, comece pelo planejamento. Para um erro já conhecido, descreva como reproduzi-lo e use a implementação. Para uma segunda conferência, peça os testes separadamente.
-
-</details>
-
-<details>
-<summary><strong>O Codex não encontrou a skill. O que eu verifico?</strong></summary>
-
-Confira se extraiu o ZIP e abriu a pasta correta. Verifique se existe uma única pasta de cada skill dentro de `.agents/skills` e se o arquivo se chama `SKILL.md`. Reinicie o Codex se a mudança não aparecer. Para conferir uma instrução diretamente, peça que ele leia o caminho do arquivo no projeto.
-
-</details>
-
-<details>
-<summary><strong>Posso adaptar as regras ao meu time?</strong></summary>
-
-Sim. Cada pasta contém um arquivo `SKILL.md` com o procedimento e um arquivo `agents/openai.yaml` com o nome de exibição e um pedido inicial. Se mudar uma convenção, como a contagem de linhas, ajuste também os critérios correspondentes de implementação, testes e revisão. Experimente em uma cópia do projeto.
-
-</details>
-
-<details>
-<summary><strong>Como evito compartilhar informações pessoais?</strong></summary>
-
-Use dados fictícios nos exercícios. Antes de compartilhar seu projeto, revise os arquivos incluídos, as configurações e os exemplos. As instruções de uma skill não mudam as permissões reais do Codex.
-
-</details>
-
-## Para saber mais
-
-- [Documentação de skills do Codex](https://developers.openai.com/codex/skills/)
-- [Instruções do projeto com AGENTS.md](https://developers.openai.com/codex/guides/agents-md/)
-- [Como a OpenAI utiliza harness engineering](https://openai.com/index/harness-engineering/)
+Cada `SKILL.md` define quando usar a skill e como agir. O arquivo `agents/openai.yaml` contém o nome de exibição e uma sugestão de pedido. Ao mudar uma convenção, confira também as instruções de implementação, teste e revisão. Mantenha regras exclusivas de um projeto nas [instruções do repositório](https://developers.openai.com/codex/guides/agents-md/).

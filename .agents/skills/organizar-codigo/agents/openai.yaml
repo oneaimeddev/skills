@@ -1,4 +1,4 @@
 interface:
   display_name: "Organizar o código"
-  short_description: "Encontre o que dificulta mudanças e proponha melhorias"
-  default_prompt: "Use $organizar-codigo para identificar onde uma mudança de regra poderia gerar duas respostas diferentes. Apenas analise."
+  short_description: "Identifique o custo de mudar e preserve os contratos"
+  default_prompt: "Use $organizar-codigo para localizar o maior obstáculo à próxima mudança. Apenas analise e proponha uma melhoria pequena."

@@ -1,35 +1,33 @@
 ---
 name: criar-em-etapas
-description: "Use para implementar um aplicativo, adicionar uma funcionalidade ou corrigir um defeito com verificação da mudança. Não acione para pedidos exclusivos de planejamento, diagnóstico ou revisão."
+description: "Use para implementar uma entrega, adicionar comportamento ou corrigir um defeito em software ou automação. Não acione para pedidos exclusivos de análise, planejamento, teste ou revisão."
 ---
 
 # Construir em etapas
 
-Execute o trabalho pedido até obter uma versão utilizável ou identificar um bloqueio concreto. Explique em linguagem comum o que a pessoa conseguirá fazer. Se ela pedir uma pausa após certa etapa, respeite-a.
+Conclua a mudança solicitada e verifique o resultado. Respeite pausas pedidas pela pessoa. Adapte linguagem, ferramentas e modo de execução ao projeto encontrado.
 
-## Antes de editar
+## Antes da alteração
 
-- Leia as instruções aplicáveis e examine os arquivos relevantes, inclusive alterações locais. Reconheça o modo atual de abrir e testar. Não sobrescreva trabalho alheio. Evite mostrar conteúdo confidencial na resposta.
-- Identifique o resultado esperado e um comportamento anterior que deve sobreviver à mudança. Use as regras e exemplos já fornecidos. Se uma dúvida alterar uma decisão de negócio importante, mostre o impacto e pergunte. Continue o que for independente.
-- Em uma correção, reproduza o defeito primeiro, quando possível. Registre entrada, esperado e observado. Diferencie falha do ambiente de falha do produto. Se o projeto já tem testes adequados, acrescente um caso que revele o defeito e confira a causa da falha.
+- Leia instruções e alterações locais. Encontre o ponto de entrada, os consumidores afetados e os comandos reais do projeto. Não presuma navegador, servidor, banco, sistema operacional ou linguagem.
+- Defina um resultado observável e um contrato a preservar. Se faltar uma decisão essencial, explique o impacto e pergunte. Continue o trabalho independente.
+- Para defeitos, tente reproduzir com um caso mínimo e registre esperado e observado. Se houver infraestrutura adequada, crie um teste de regressão e confira se a falha tem a causa prevista. Separe falhas de ambiente.
 
-## Faça uma mudança que possa ser conferida
+## Implementação
 
-1. Escolha a menor parte que a pessoa consegue usar de ponta a ponta. Mantenha os padrões existentes. Separe as regras da apresentação e reutilize o que já existe. Evite novas dependências e alterações de configuração sem necessidade.
-2. Trate entradas ausentes e limites pertinentes. Se houver interface, inclua rótulos claros, uso por teclado e mensagens que façam sentido sem distinguir cores. Ao mudar opções, recalcule a partir do estado atual para evitar acumular efeitos.
-3. Execute os testes relevantes, confira o caminho que o usuário percorre e reveja o que mudou. Preserve testes válidos. Quando uma regra mudar de propósito, explique a mudança de expectativa. Não enfraqueça um teste para esconder uma falha.
-4. Se falhar, investigue a causa, corrija e repita. Se não puder executar a tela, teste a parte acessível e entregue uma conferência manual objetiva. Não confunda uma simulação com uso real.
-5. Mantenha dados fictícios nos ensaios. Publicação, envio de mensagens, exclusão de dados e operações reais exigem autorização correspondente. Não use uma entrega local como permissão para essas ações.
+1. Implemente a menor mudança completa que atenda ao pedido. Siga as convenções existentes, preserve edições alheias e evite dependências especulativas (KISS e YAGNI).
+2. Localize a origem das regras antes de duplicá-las (DRY). Derive saídas relacionadas da mesma decisão. Mantenha os resultados esperados dos testes independentes. Separe decisões de operações externas, use nomes explícitos e informe unidades quando necessário.
+3. Valide limites na entrada antes de efeitos difíceis de desfazer. Use retornos antecipados quando simplificarem o fluxo. Trate falhas sem ocultar a causa nem expor dados sensíveis. Para operações repetíveis, verifique se uma nova tentativa pode duplicar efeitos. Para interfaces humanas, preserve navegação por teclado, rótulos e mensagens acessíveis.
+4. Restrinja efeitos ao escopo autorizado. Não deduza permissão para publicar, enviar mensagens, apagar dados ou alterar ambientes reais a partir de uma tarefa local.
 
-Termine com o que mudou, como abrir, um exemplo para testar, resultados efetivamente observados e limites restantes. Se a entrega ficou parcial, diga exatamente o que falta.
+## Limite de 30 linhas
 
-## Padrão de implementação
+Para funções, métodos e funções anônimas novos ou alterados, use até 30 linhas úteis de corpo após a formatação normal. Conte continuações de expressões e condições. Ignore assinatura, linhas vazias, comentários isolados e delimitadores de bloco isolados. Exclua código gerado e dependências de terceiros. Se o projeto já tem um verificador, use-o e explique diferenças de critério relevantes.
 
-**Limite de 30 linhas por função.** Em código novo ou alterado, conte as linhas físicas do corpo após a formatação normal do projeto. Inclua condições, retornos e continuações de expressões. Ignore assinatura, linhas vazias, comentários isolados e linhas só com delimitadores de bloco. Conte também métodos e funções anônimas. Exclua arquivos gerados automaticamente e bibliotecas de terceiros. Se houver ferramenta de contagem configurada, use o critério dela e informe divergências relevantes. Nunca compacte instruções ou remova explicações para caber no limite.
+Extraia responsabilidades com nomes claros. Não compacte instruções, apague explicações ou crie partes arbitrárias para atingir a métrica. Se um contrato ou padrão obrigatório impedir a adequação, identifique a função, a contagem e o impedimento. Informe o método usado ou marque a contagem como não verificada.
 
-1. **Responsabilidade única.** Dê à função uma tarefa que caiba em uma frase. Separe decisões de negócio de leitura, gravação e apresentação. Use nomes que expressem a operação e unidades como valorCentavos ou duracaoMinutos. Substitua números repetidos com significado de negócio por constantes ou configurações já existentes.
-2. **DRY.** Antes de escrever uma regra, procure a implementação existente. Reutilize decisões que precisam mudar juntas. Calcule o saldo uma vez e use o mesmo resultado no texto e no alerta. Preserve valores de referência independentes nos testes.
-3. **KISS e YAGNI.** Implemente o caso atual com a estrutura mais simples que satisfaça os requisitos. Evite generalizações antecipadas. Prefira fluxo direto, retornos antecipados para entradas inválidas e erros compreensíveis. Não esconda falhas com blocos de tratamento vazios.
-4. **Revisão antes da entrega.** Confira o tamanho das funções tocadas, inclusive as auxiliares. Se alguma exceder 30 linhas, extraia uma responsabilidade com nome claro, reconte e rode novamente os testes afetados. Evite atalhos como várias instruções por linha. Preserve o comportamento das áreas vizinhas. Se uma restrição incontornável impedir a adequação, informe função, contagem, motivo e alternativa antes de afirmar conformidade.
+## Verificação
 
-Use os comandos de formatação e análise já adotados pelo projeto quando disponíveis. Informe a maior função verificada e como contou. Não alegue validação automática quando fez apenas uma leitura.
+Execute as verificações pertinentes disponíveis, da unidade modificada ao fluxo afetado. Confira o resultado pelo ponto de entrada real quando possível. Se uma execução não estiver disponível, teste a parte acessível e descreva o que ficou pendente. Revise as diferenças, corrija desvios e repita os testes relevantes. Não enfraqueça testes para encobrir falhas.
+
+Resuma o que mudou, como usar, evidências, maior função verificada e limites restantes. Diferencie simulação, inspeção e execução real.
