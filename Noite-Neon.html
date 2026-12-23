@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noite Neon • Simulador</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 16% 0,#33255a,transparent 63%),#100e20;color:#faf8ff;font:17px/1.35 "Segoe UI",system-ui,sans-serif;--green:#c9fc68;--blue:#69edff;--red:#ff998f}main{max-width:1150px;margin:auto;padding:3vh 4vw}header,.row,.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.065em;margin:0;font-weight:800}em{color:var(--green);font-style:normal}button{background:#302a49;color:inherit;border:1px solid #554c71;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;padding:10px 16px}button:hover{border-color:white}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--green);color:#191335}article{display:grid;grid-template-columns:1fr 1.05fr;gap:5%;margin:2.5vh 0}.hall{background:radial-gradient(ellipse at top,#493b82,transparent 62%),#19152d;padding:25px 8%;border:1px solid #52476f;border-radius:26px;text-align:center;display:flex;flex-direction:column;justify-content:center}.stage{color:#efe8ff;letter-spacing:.38em;font-size:13px;font-weight:700;padding-bottom:12px;width:83%;margin:0 auto 22px;border-bottom:4px solid #c3a6ff;border-radius:36%;box-shadow:0 14px 21px -11px #b990ff}#map{display:grid;grid-template-columns:repeat(5,1fr) .6fr repeat(5,1fr);gap:clamp(5px,1vh,11px);width:min(100%,48vh);margin:auto}i{background:#403957;aspect-ratio:1.19;border-radius:35% 35% 15% 15%;box-shadow:inset 0 -4px #0003;transition:background .22s,transform .22s}i:nth-child(10n+6){grid-column:7}i.on{background:var(--green)}i.extra{background:var(--blue)}i.over{background:var(--red)}.legend{flex-wrap:wrap;justify-content:center;font-size:14px;margin-top:20px;color:#ddd7f6}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:5px}.panel{display:flex;flex-direction:column;justify-content:center;gap:2.4vh}.muted,label{color:#cac3e0;font-size:16px}strong{font-size:clamp(28px,3vw,43px);letter-spacing:-.04em;line-height:1.14}.controls button{width:44px;padding:5px;font-size:24px}.controls{justify-content:flex-start}.controls strong{min-width:85px;text-align:center}input{width:100%;margin:14px 0 0;accent-color:var(--green);cursor:pointer}#choices{display:flex;gap:6px;margin-top:9px}#choices button{flex:1;padding:10px 3px;font-size:clamp(14px,1.3vw,18px)}.summary{border-block:1px solid #43395b;padding:12px 0}.summary .row{padding:4px 0}.result{display:grid;gap:7px}#balance{color:var(--green)}#why{color:var(--blue);font-weight:600}footer{font-size:15px;color:#c1bad9}#reset{font-size:15px;background:transparent} @media(max-width:760px){article{grid-template-columns:1fr;gap:22px}.hall{padding:14px}#map{width:min(62%,32vh);gap:4px}.legend{margin-top:12px}.stage{margin-bottom:12px}.panel{gap:16px}main{padding:16px}.muted,label{font-size:14px}header button{padding:9px}footer{padding:12px 0}}@media(prefers-reduced-motion:reduce){i{transition:none}}
+</style>
+<main><header><h1>Noite <em>Neon</em></h1><button id="reset">Reiniciar</button></header>
+<article><section class="hall"><div class="stage">PALCO</div><div id="map" aria-hidden="true"></div><div class="legend"><span style="--c:var(--green)">Convidados</span><span id="key" style="--c:var(--blue)">Com apoio</span><span style="--c:var(--red)">Sem verba</span></div></section>
+<section class="panel"><div><div class="row"><label for="n">Convidados</label><div class="controls"><button id="minus" aria-label="Retirar uma pessoa">−</button><strong id="quantity"></strong><button id="plus" aria-label="Adicionar uma pessoa">+</button></div></div><input type="range" min="0" max="100" value="80" id="n"></div>
+<div id="sponsor"><div class="muted">Patrocínio</div><div id="choices"></div></div>
+<div class="summary"><div class="row">Orçamento total<b id="budget"></b></div><div class="row">Custo da festa<b id="cost"></b></div><div class="row">O dinheiro paga<b id="paid"></b></div></div>
+<div class="result" aria-live="polite"><strong id="balance"></strong><div id="why"></div><div class="muted" id="detail"></div></div></section></article>
+<footer>Salão com 100 lugares. O aluguel custa R$ 2.000 e cada convidado custa R$ 50. A verba inicial é de R$ 6.000.</footer></main>
+<script>
+const apoioAtivo=true
+const verba=6000,aluguel=2000,pessoa=50,lotacao=100
+function calcular(n,apoio){
+ const total=verba+apoio,custo=aluguel+n*pessoa,pagos=Math.floor((total-aluguel)/pessoa)
+ return {total,custo,pagos,saldo:total-custo,max:Math.min(lotacao,pagos)}
+}
+const $=id=>document.getElementById(id),br=v=>'R$ '+v.toLocaleString('pt-BR')
+let apoio=0
+const inicial=calcular(0,0).max
+const seats=Array.from({length:lotacao},()=>$('map').appendChild(document.createElement('i')))
+const buttons=(apoioAtivo?[0,500,1000,1500]:[]).map(v=>{
+ const b=$('choices').appendChild(document.createElement('button'))
+ b.textContent=br(v);b.onclick=()=>{apoio=v;render()};return [b,v]
+})
+if(!apoioAtivo){$('sponsor').remove();$('key').remove()}
+function render(){
+ const n=Number($('n').value),r=calcular(n,apoio)
+ $('quantity').textContent=n
+ $('minus').disabled=n===0;$('plus').disabled=n===lotacao
+ for(const [b,v] of buttons)b.setAttribute('aria-pressed',String(v===apoio))
+ seats.forEach((s,i)=>s.className=i>=n?'':i>=r.max?'over':i>=inicial?'extra':'on')
+ $('budget').textContent=br(r.total);$('cost').textContent=br(r.custo);$('paid').textContent=r.pagos+' pessoas'
+ $('balance').textContent=r.saldo===0?'Saldo zero':(r.saldo<0?'Faltam ':'Sobram ')+br(Math.abs(r.saldo))
+ $('balance').style.color=r.saldo<0?'var(--red)':'var(--green)'
+ $('why').textContent='Limite de '+r.max+' convidados'+(r.pagos>lotacao?' pela lotação.':r.pagos===lotacao?' pela verba e pela lotação.':' pelo orçamento.')
+ const d=Math.abs(n-r.max),q=d===1?' pessoa':' pessoas'
+ $('detail').textContent=n>r.max?'Retire '+d+q+' da lista.':n===r.max?'A lista atingiu o limite.':'Você ainda pode chamar '+d+q+'.'
+}
+$('n').oninput=render
+$('minus').onclick=()=>{$('n').stepDown();render()}
+$('plus').onclick=()=>{$('n').stepUp();render()}
+$('reset').onclick=()=>{apoio=0;$('n').value=80;render()}
+render()
+</script></html>

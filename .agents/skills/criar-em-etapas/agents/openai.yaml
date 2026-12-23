@@ -1,0 +1,4 @@
+interface:
+  display_name: "Construir em etapas"
+  short_description: "Crie ou corrija uma função preservando o que já funciona"
+  default_prompt: "Use $criar-em-etapas para implementar a mudança combinada, conferir um exemplo e preservar o comportamento anterior."
